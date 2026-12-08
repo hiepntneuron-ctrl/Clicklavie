@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Móc khóa Clicker</title>
+<meta name="claude:search" content="Landing page bán móc khóa clicker in 3D màu pastel. Khách xem sản phẩm, bấm thử nút trên hình minh họa, xem bảng giá combo, chọn màu và số lượng để tạo đơn hàng rồi sao chép gửi qua Zalo hoặc Fanpage. Phong cách bao bì đồ chơi tươi sáng với nền hồng, xanh mint và dây xích bi xanh dương.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: vui, dễ thương, bán hàng cho giới trẻ
+   IDEA tấm bìa treo đồ chơi (blister card) màu kẹo, có lỗ treo và nhãn giá
+   PICTURE ba móc khóa clicker hồng, xanh ngọc, mint xếp hàng, bấm được thật
+   COLOUR nền hồng kẹo, mint phụ, xanh coban của dây xích bi làm điểm nhấn
+   TYPE Baloo 2 800 (chữ tròn mập như chữ nổi) + Be Vietnam Pro
+   LAYOUT tiêu đề và giá ngang trên, hàng móc khóa full ngang bên dưới; điện thoại xếp dọc */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8fb,#1d1020);
+--ink:light-dark(#2b1630,#fbeaf3);
+--soft:light-dark(#6b4a6e,#d9b9d4);
+--pink:light-dark(#f8bfd8,#4a1f3f);
+--pinkd:light-dark(#e47fae,#c9578f);
+--mint:light-dark(#cdeedd,#173a30);
+--card:light-dark(#ffffff,#2a1730);
+--line:light-dark(#f0d3e2,#4a2c4c);
+--blue:light-dark(#2547d0,#7f9bff);
+--bluei:light-dark(#ffffff,#0e1640);
+--stage:light-dark(#ffe3ef,#2e1530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.price{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(40px,7vw,76px);line-height:1;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.05;font-weight:800;text-wrap:balance;margin-bottom:12px}
+h3{font-size:22px;line-height:1.15;font-weight:800}
+p{margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--blue);color:var(--bluei);font:700 17px/1 "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--blue) 60%,#000)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--pink) 92%,transparent);backdrop-filter:blur(8px);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-size:26px;font-weight:800;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{background:var(--pink);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .lead{color:var(--ink);opacity:.85;margin-top:14px}
+.tag{background:var(--card);border-radius:28px;padding:22px 24px;position:relative;box-shadow:0 2px 0 var(--pinkd)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:34px;height:12px;margin-left:-17px;border-radius:8px;background:var(--pink)}
+.tag .from{font-size:15px;color:var(--soft);margin-top:12px}
+.price{font-size:clamp(44px,6vw,60px);font-weight:800;line-height:1;white-space:nowrap}
+.price small{font-size:20px}
+.tag ul{margin:10px 0 16px;padding-left:20px;color:var(--soft);font-size:15px}
+.tag .btn{width:100%}
+.stage{margin-top:28px;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.hint{text-align:center;font-weight:700;padding:6px 0 18px}
+.hint b{font-family:"Baloo 2",sans-serif;font-size:26px;color:var(--blue)}
+.cube{cursor:pointer}
+.cube .btnface{transition:transform .08s}
+.cube.down .btnface{transform:translateY(7px)}
+@media(prefers-reduced-motion:reduce){.cube .btnface{transition:none}html{scroll-behavior:auto}}
+/* problem */
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.habits{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.habits li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:center;font-weight:500}
+.habits li span{flex:none;width:14px;height:14px;border-radius:5px;background:var(--pinkd)}
+.answer{background:var(--mint);border-radius:28px;padding:28px}
+.answer p{font-size:18px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.f svg{width:44px;height:44px;margin-bottom:10px}
+.f p{color:var(--soft);margin:6px 0 0}
+/* who */
+.who{background:var(--mint)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card);border-radius:999px;padding:12px 18px;font-weight:500}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;align-items:stretch}
+.plan{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.plan.best{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--card))}
+.plan .badge{align-self:flex-start;background:var(--blue);color:var(--bluei);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.plan .price{font-size:44px}
+.plan ul{margin:4px 0 16px;padding-left:20px;color:var(--soft);flex:1}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:22px;border-radius:7px;display:block}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+/* order */
+.order{background:var(--stage)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+form{background:var(--card);border-radius:28px;padding:26px;display:grid;gap:16px}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,textarea{font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue);outline:none}
+.qty{display:grid;gap:10px}
+.qrow{display:flex;align-items:center;gap:12px;justify-content:space-between;border:2px solid var(--line);border-radius:16px;padding:8px 10px 8px 14px}
+.qrow .nm{display:flex;align-items:center;gap:10px;font-weight:500}
+.qrow .nm i{width:24px;height:24px;border-radius:8px;flex:none}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:12px;border:0;background:var(--pink);color:var(--ink);font:800 22px/1 "Baloo 2",sans-serif;cursor:pointer}
+.step output{width:2ch;text-align:center;font-weight:700;font-size:18px}
+.sum{background:var(--card);border-radius:28px;padding:26px;position:sticky;top:84px}
+.sum table{width:100%;border-collapse:collapse;margin:10px 0}
+.sum td{padding:8px 0;border-bottom:1px solid var(--line)}
+.sum td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot td{border:0;font-family:"Baloo 2",sans-serif;font-size:28px;font-weight:800}
+.msg{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:14px;margin:10px 0;display:none}
+.msg.on{display:block}
+.err{color:#d0264f;font-weight:700;font-size:14px;min-height:1em;margin:0}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font:800 26px/1 "Baloo 2",sans-serif;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--soft)}
+/* end */
+.end{background:var(--blue);color:var(--bluei);text-align:left}
+.end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.end h2{color:var(--bluei);max-width:16ch}
+.end .btn{background:var(--pink);color:#2b1630;box-shadow:0 4px 0 var(--pinkd)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links{display:none}}
+@media(max-width:760px){.hero .top,.prob,.who .wrap,.order .wrap,.faq{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}.answer,form,.sum,.tag{padding:20px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Click Club</a>
+  <div class="links"><a href="#vi-sao">Vì sao</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a></div>
+  <a class="btn" href="#dat-hang">Đặt ngay</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Bấm một cái, nhẹ cả đầu</h1>
+      <p class="lead">Móc khóa clicker in 3D: bấm “tách tách” sướng tay, nhỏ gọn đeo đâu cũng được. Gỡ rối căng thẳng mọi lúc, mọi nơi.</p>
+    </div>
+    <div class="tag">
+      <div class="from">Chỉ từ</div>
+      <div class="price">39.000<small>đ</small></div>
+      <ul><li>Freeship đơn từ 2 móc</li><li>Đổi trả trong 7 ngày</li><li>Kiểm tra hàng trước khi trả tiền</li></ul>
+      <a class="btn" href="#dat-hang">Chọn màu &amp; đặt hàng</a>
+    </div>
+  </div>
+  <div class="stage">
+    <svg id="cubes" viewBox="0 0 960 330" role="img" aria-label="Ba móc khóa clicker màu hồng, xanh ngọc và xanh mint, gắn dây xích bi xanh dương"></svg>
+  </div>
+  <p class="hint" aria-live="polite">Bấm thử vào móc khóa nào: <b id="count">0</b> cái click</p>
+</div></header>
+
+<section class="band" id="vi-sao"><div class="wrap prob">
+  <div>
+    <h2>Bạn có hay như thế này không?</h2>
+    <ul class="habits">
+      <li><span></span>Bấm bút liên tục trong giờ họp</li>
+      <li><span></span>Rung chân, cắn móng tay mỗi khi lo lắng</li>
+      <li><span></span>Cầm điện thoại lướt vô thức chỉ để tay có việc làm</li>
+    </ul>
+  </div>
+  <div class="answer">
+    <h3>Tay bạn cần một thứ để “bận rộn”.</h3>
+    <p style="margin-top:10px">Móc khóa Clicker giúp tay có việc làm, ít gây ồn và luôn nằm sẵn trên chùm chìa khóa của bạn. Bấm vài cái giữa giờ, đầu óc dịu lại, tay cũng thôi tìm điện thoại.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Nhỏ thôi mà nhiều điểm đáng yêu</h2>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band who"><div class="wrap">
+  <div>
+    <h2>Dành cho ai?</h2>
+    <p class="lead" style="color:var(--ink)">Món quà rẻ mà dễ thương, ai cầm cũng bấm thử.</p>
+  </div>
+  <div class="chips">
+    <span class="chip">Dân văn phòng cần xả stress giữa deadline</span>
+    <span class="chip">Học sinh, sinh viên mùa thi</span>
+    <span class="chip">Người hay lo âu, cần tay bận rộn</span>
+    <span class="chip">Tín đồ đồ chơi fidget</span>
+    <span class="chip">Người thích sưu tầm món xinh</span>
+    <span class="chip">Quà tặng bạn bè, người yêu, đồng nghiệp</span>
+  </div>
+</div></section>
+
+<section class="band" id="bang-gia"><div class="wrap">
+  <h2>Chọn combo của bạn</h2>
+  <p class="lead">Mua càng nhiều càng rẻ. Combo 3 màu là lựa chọn được đặt nhiều nhất để làm quà.</p>
+  <div class="plans" id="plans"></div>
+  <p class="note">Giá, tên shop và thông tin liên hệ trên trang là mẫu, hãy thay bằng thông tin thật của bạn.</p>
+</div></section>
+
+<section class="band order" id="dat-hang"><div class="wrap">
+  <form id="f" novalidate>
+    <h2 style="margin:0">Đặt hàng</h2>
+    <div class="qty" id="qty"></div>
+    <label for="name">Họ tên<input id="name" autocomplete="name" placeholder="Nguyễn Thu Hà"></label>
+    <label for="phone">Số điện thoại<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901 234 567"></label>
+    <label for="addr">Địa chỉ nhận hàng<textarea id="addr" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận, tỉnh"></textarea></label>
+    <label for="note">Ghi chú (in tên, gói quà…)<input id="note" placeholder="Ví dụ: in chữ MINH lên móc hồng"></label>
+    <p class="err" id="err"></p>
+    <button class="btn" type="submit">Tạo đơn hàng</button>
+  </form>
+  <aside class="sum" aria-live="polite">
+    <h3>Đơn của bạn</h3>
+    <table><tbody id="lines"></tbody></table>
+    <div class="msg" id="msg"></div>
+    <button class="btn ghost" type="button" id="copy" style="width:100%;display:none">Sao chép đơn</button>
+    <p class="note" id="how">Sau khi tạo đơn, sao chép và gửi qua Zalo 0901 234 567 hoặc inbox Fanpage để shop xác nhận.</p>
+  </aside>
+</div></section>
+
+<section class="band" id="hoi-dap"><div class="wrap faq">
+  <div><h2>Câu hỏi thường gặp</h2><p class="lead">Chưa thấy câu trả lời? Nhắn shop qua Zalo nhé.</p></div>
+  <div>
+    <details open><summary>Bấm có kêu to không?</summary><p>Tiếng click vừa phải, đủ “đã tai” nhưng không làm phiền người bên cạnh.</p></details>
+    <details><summary>Có bền không?</summary><p>Móc được in bằng nhựa PLA chắc chắn, nút bấm có độ đàn hồi tốt, dùng hằng ngày thoải mái.</p></details>
+    <details><summary>Màu có giống ảnh không?</summary><p>Màu thật có thể chênh nhẹ do ánh sáng. Màu loang thì mỗi chiếc một kiểu, không chiếc nào giống hệt chiếc nào.</p></details>
+    <details><summary>Bao lâu nhận được hàng?</summary><p>Nội thành 1–2 ngày, tỉnh 3–5 ngày. Bạn được kiểm tra hàng trước khi thanh toán.</p></details>
+    <details><summary>Có in chữ, tên riêng được không?</summary><p>Có. Ghi chữ muốn in vào phần ghi chú khi đặt hàng, phụ thu 15.000đ mỗi móc.</p></details>
+  </div>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <h2>Đừng để stress bấm bạn, hãy bấm lại nó!</h2>
+  <a class="btn" href="#dat-hang">Đặt ngay hôm nay</a>
+</div></section>
+
+<footer><div class="wrap">
+  <span><b>Click Club</b> · Móc khóa clicker in 3D thủ công</span>
+  <span>Zalo / Hotline: 0901 234 567 · Fanpage: Click Club</span>
+</div></footer>
+
+<script>
+{
+const C=[
+  {id:'hong',name:'Hồng loang',body:'#e9619f',dark:'#b8407a',face:'#f39ac3',lite:'#ffc6df'},
+  {id:'ngoc',name:'Xanh ngọc',body:'#4fb7bf',dark:'#2f8b93',face:'#7fd1d5',lite:'#b7ecee'},
+  {id:'mint',name:'Xanh mint',body:'#9fdcbc',dark:'#6cb391',face:'#bfead2',lite:'#e1f8ea'}
+];
+const svg=document.getElementById('cubes');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const cube=(c,i)=>{
+  const x=60+i*300,y=40,s=230;
+  let beads='';
+  for(let k=0;k<26;k++){const t=k/25,bx=x+s-6+Math.sin(t*3)*40+t*30,by=y+s*.55+t*95+Math.sin(t*6)*6;beads+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5.2" fill="#2547d0"/><circle cx="${(bx-1.6).toFixed(1)}" cy="${(by-1.8).toFixed(1)}" r="1.6" fill="#8fa6ff"/>`}
+  let spec='';
+  for(let k=0;k<18;k++)spec+=`<circle cx="${(x+20+rnd()*(s-40)).toFixed(1)}" cy="${(y+14+rnd()*(s-30)).toFixed(1)}" r="${(1+rnd()*2).toFixed(1)}" fill="${c.dark}" opacity=".35"/>`;
+  return `<g class="cube" data-i="${i}" tabindex="0" role="button" aria-label="Bấm thử móc ${c.name}">
+  <ellipse cx="${x+s/2}" cy="${y+s+14}" rx="${s*.48}" ry="12" fill="#000" opacity=".12"/>
+  ${beads}
+  <rect x="${x}" y="${y+10}" width="${s}" height="${s}" rx="46" fill="${c.dark}"/>
+  <rect x="${x}" y="${y}" width="${s}" height="${s-6}" rx="46" fill="${c.body}"/>
+  <path d="M${x+40} ${y+8} h${s-80}" stroke="${c.lite}" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  ${spec}
+  <rect x="${x+28}" y="${y+30}" width="${s-56}" height="${s-62}" rx="30" fill="#24202b"/>
+  <g class="btnface">
+    <rect x="${x+38}" y="${y+38}" width="${s-76}" height="${s-82}" rx="24" fill="${c.dark}"/>
+    <rect x="${x+38}" y="${y+34}" width="${s-76}" height="${s-84}" rx="24" fill="${c.face}"/>
+    <text x="${x+s/2}" y="${y+s/2-4}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="40" fill="${c.lite}" stroke="${c.dark}" stroke-width="3" paint-order="stroke" transform="rotate(-6 ${x+s/2} ${y+s/2})">CLICK</text>
+    <text x="${x+s/2}" y="${y+s/2+34}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="40" fill="${c.lite}" stroke="${c.dark}" stroke-width="3" paint-order="stroke" transform="rotate(5 ${x+s/2} ${y+s/2+30})">CLUB</text>
+  </g></g>`};
+svg.innerHTML=C.map(cube).join('');
+let n=0;const cnt=document.getElementById('count');
+const press=g=>{g.classList.add('down');n++;cnt.textContent=n;setTimeout(()=>g.classList.remove('down'),110)};
+svg.querySelectorAll('.cube').forEach(g=>{
+  g.addEventListener('pointerdown',()=>press(g));
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();press(g)}});
+});
+
+const ic=(d)=>`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="4" width="40" height="38" rx="12" fill="var(--pink)"/><g fill="none" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g></svg>`;
+const F=[
+  ['Bấm cực đã','Nút nhấn nảy, có độ đàn hồi, tiếng click vui tai, bấm mãi không chán.','<rect x="12" y="14" width="20" height="20" rx="6"/><path d="M17 22h10"/>'],
+  ['Màu pastel xinh xắn','Hồng loang, xanh ngọc, xanh mint. Đeo lên balo hay túi xách đều hợp.','<circle cx="17" cy="20" r="6"/><circle cx="27" cy="20" r="6"/><circle cx="22" cy="28" r="6"/>'],
+  ['Vân chữ nổi 3D','Bề mặt có texture lạ mắt, sờ vào là thấy thích.','<path d="M12 30c4-8 6-8 10 0s6 8 10 0"/><path d="M12 20c4-8 6-8 10 0s6 8 10 0"/>'],
+  ['Nhỏ gọn khoảng 4cm','Kèm dây xích bi, gắn chìa khóa, balo, túi đều được.','<circle cx="16" cy="18" r="5"/><path d="M20 21l10 10M26 27l3-3M29 30l3-3"/>'],
+  ['In 3D thủ công','Làm từng chiếc một, nên mỗi chiếc đều có nét riêng.','<path d="M12 32h20M16 32V18h12v14M22 12v6"/>'],
+  ['Nhựa PLA thân thiện','Không mùi, an toàn, bền chắc cho việc bấm hằng ngày.','<path d="M14 30c0-12 8-16 18-16 0 10-4 18-16 18"/><path d="M14 30l8-8"/>']
+];
+document.getElementById('feat').innerHTML=F.map(f=>`<div class="f">${ic(f[2])}<h3>${f[0]}</h3><p>${f[1]}</p></div>`).join('');
+
+const sw=k=>C.slice(0,k).map(c=>`<i style="background:${c.body}"></i>`).join('');
+const P=[
+  {t:'1 móc',p:'39.000',k:1,l:['Chọn màu tùy thích','Phí ship 25.000đ']},
+  {t:'Combo 2 móc',p:'69.000',k:2,l:['Chọn 2 màu bất kỳ','Freeship toàn quốc']},
+  {t:'Combo 3 màu',p:'99.000',k:3,b:'Bán chạy nhất',l:['Đủ bộ hồng, ngọc, mint','Freeship toàn quốc','Tặng túi quà xinh']}
+];
+document.getElementById('plans').innerHTML=P.map(p=>`<div class="plan${p.b?' best':''}">${p.b?`<span class="badge">${p.b}</span>`:''}<div class="dots">${sw(p.k)}</div><h3>${p.t}</h3><div class="price">${p.p}<small>đ</small></div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${p.b?'':' ghost'}" href="#dat-hang" data-k="${p.k}">Chọn gói này</a></div>`).join('');
+
+const q={hong:1,ngoc:1,mint:1};
+const qty=document.getElementById('qty');
+qty.innerHTML=C.map(c=>`<div class="qrow"><span class="nm"><i style="background:${c.body}"></i>${c.name}</span><span class="step"><button type="button" data-c="${c.id}" data-d="-1" aria-label="Bớt ${c.name}">−</button><output id="q-${c.id}">0</output><button type="button" data-c="${c.id}" data-d="1" aria-label="Thêm ${c.name}">+</button></span></div>`).join('');
+const vnd=v=>v.toLocaleString('vi-VN')+'đ';
+const calc=()=>{const t=q.hong+q.ngoc+q.mint;const sets=Math.floor(t/3),r=t%3;const goods=sets*99000+(r===2?69000:r===1?39000:0);const ship=t===1?25000:0;return{t,goods,ship,gift:sets>0}};
+const lines=document.getElementById('lines');
+const render=()=>{
+  C.forEach(c=>document.getElementById('q-'+c.id).textContent=q[c.id]);
+  const s=calc();
+  lines.innerHTML=s.t===0?'<tr><td>Chưa chọn móc nào</td><td></td></tr>':
+    C.filter(c=>q[c.id]).map(c=>`<tr><td>${c.name}</td><td>× ${q[c.id]}</td></tr>`).join('')+
+    `<tr><td>Tiền hàng (giá combo)</td><td>${vnd(s.goods)}</td></tr><tr><td>Phí ship</td><td>${s.ship?vnd(s.ship):'Miễn phí'}</td></tr>`+
+    (s.gift?'<tr><td>Quà tặng</td><td>Túi quà</td></tr>':'')+
+    `<tr class="tot"><td>Tổng</td><td>${vnd(s.goods+s.ship)}</td></tr>`;
+};
+qty.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.c;q[id]=Math.max(0,Math.min(20,q[id]+Number(b.dataset.d)));render()});
+document.getElementById('plans').addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(!a)return;const k=Number(a.dataset.k);q.hong=1;q.ngoc=k>1?1:0;q.mint=k>2?1:0;render()});
+
+const msg=document.getElementById('msg'),copy=document.getElementById('copy'),err=document.getElementById('err');
+const v=id=>document.getElementById(id).value.trim();
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();const s=calc();
+  if(!s.t){err.textContent='Chọn ít nhất 1 móc khóa nhé.';return}
+  if(!v('name')||!/^[0-9 +.]{9,14}$/.test(v('phone'))||!v('addr')){err.textContent='Vui lòng điền họ tên, số điện thoại hợp lệ và địa chỉ.';return}
+  err.textContent='';
+  msg.textContent=`ĐƠN HÀNG MÓC KHÓA CLICKER\n${C.filter(c=>q[c.id]).map(c=>`- ${c.name}: ${q[c.id]}`).join('\n')}\nTổng: ${vnd(s.goods+s.ship)}${s.ship?' (gồm ship)':' (freeship)'}${s.gift?' + túi quà':''}\nTên: ${v('name')}\nSĐT: ${v('phone')}\nĐịa chỉ: ${v('addr')}${v('note')?'\nGhi chú: '+v('note'):''}`;
+  msg.classList.add('on');copy.style.display='flex';copy.textContent='Sao chép đơn';
+  document.getElementById('how').textContent='Đơn chưa được gửi. Bấm “Sao chép đơn” rồi dán vào Zalo 0901 234 567 hoặc inbox Fanpage để shop xác nhận.';
+});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);copy.textContent='Đã sao chép ✓'}catch(_){copy.textContent='Hãy bôi đen và sao chép thủ công'}});
+render();
+}
+</script>
+</body>
+</html>
