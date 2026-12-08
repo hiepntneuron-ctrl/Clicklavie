@@ -217,15 +217,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <label for="phone">Số điện thoại<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0901 234 567"></label>
     <label for="addr">Địa chỉ nhận hàng<textarea id="addr" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận, tỉnh"></textarea></label>
     <label for="note">Ghi chú (in tên, gói quà…)<input id="note" placeholder="Ví dụ: in chữ MINH lên móc hồng"></label>
+    <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <p class="err" id="err"></p>
-    <button class="btn" type="submit">Tạo đơn hàng</button>
+    <button class="btn" type="submit" id="send">Đặt hàng</button>
   </form>
   <aside class="sum" aria-live="polite">
     <h3>Đơn của bạn</h3>
     <table><tbody id="lines"></tbody></table>
     <div class="msg" id="msg"></div>
-    <button class="btn ghost" type="button" id="copy" style="width:100%;display:none">Sao chép đơn</button>
-    <p class="note" id="how">Sau khi tạo đơn, sao chép và gửi qua Zalo 0901 234 567 hoặc inbox Fanpage để shop xác nhận.</p>
+    <a class="btn" id="mess" href="#" target="_blank" rel="noopener" style="width:100%;display:none;margin-bottom:10px">Mở Messenger để xác nhận</a>
+    <button class="btn ghost" type="button" id="copy" style="width:100%;display:none">Sao chép lại đơn</button>
+    <p class="note" id="how">Bấm “Đặt hàng” để gửi đơn cho shop, sau đó bạn sẽ được chuyển sang Messenger để shop xác nhận.</p>
   </aside>
 </div></section>
 
@@ -326,14 +328,43 @@ document.getElementById('plans').addEventListener('click',e=>{const a=e.target.c
 
 const msg=document.getElementById('msg'),copy=document.getElementById('copy'),err=document.getElementById('err');
 const v=id=>document.getElementById(id).value.trim();
-document.getElementById('f').addEventListener('submit',e=>{
-  e.preventDefault();const s=calc();
+/* ===== CÀI ĐẶT: điền 2 dòng này (xem HUONG-DAN-DON-HANG.md) ===== */
+const CONFIG={
+  SHEET_URL:'https://script.google.com/macros/s/AKfycbxfAiLbB1uYs4ykGhGrOZ3Uis-WvKYrYt1j_60gv4n160tewNpYkkSuZeEWGm8S25Ho0g/exec',  // link Web app của Google Apps Script, dạng https://script.google.com/macros/s/.../exec
+  PAGE:'61564339348379'        // tên Fanpage trong link Messenger: m.me/clickclub thì điền 'clickclub'
+};
+/* ================================================================ */
+const mess=document.getElementById('mess'),how=document.getElementById('how'),send=document.getElementById('send');
+const pad=x=>String(x).padStart(2,'0');
+const mkCode=()=>{const d=new Date();return 'CL'+pad(d.getDate())+pad(d.getMonth()+1)+'-'+pad(d.getHours())+pad(d.getMinutes())+Math.floor(Math.random()*90+10)};
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(_){return false}};
+const post=data=>{
+  if(!CONFIG.SHEET_URL)return Promise.resolve(false);
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);
+  return fetch(CONFIG.SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:ctl.signal})
+    .then(()=>true,()=>false).finally(()=>clearTimeout(tm));
+};
+let busy=false;
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;const s=calc();
   if(!s.t){err.textContent='Chọn ít nhất 1 móc khóa nhé.';return}
   if(!v('name')||!/^[0-9 +.]{9,14}$/.test(v('phone'))||!v('addr')){err.textContent='Vui lòng điền họ tên, số điện thoại hợp lệ và địa chỉ.';return}
-  err.textContent='';
-  msg.textContent=`ĐƠN HÀNG MÓC KHÓA CLICKER\n${C.filter(c=>q[c.id]).map(c=>`- ${c.name}: ${q[c.id]}`).join('\n')}\nTổng: ${vnd(s.goods+s.ship)}${s.ship?' (gồm ship)':' (freeship)'}${s.gift?' + túi quà':''}\nTên: ${v('name')}\nSĐT: ${v('phone')}\nĐịa chỉ: ${v('addr')}${v('note')?'\nGhi chú: '+v('note'):''}`;
-  msg.classList.add('on');copy.style.display='flex';copy.textContent='Sao chép đơn';
-  document.getElementById('how').textContent='Đơn chưa được gửi. Bấm “Sao chép đơn” rồi dán vào Zalo 0901 234 567 hoặc inbox Fanpage để shop xác nhận.';
+  err.textContent='';busy=true;send.disabled=true;send.textContent='Đang gửi đơn…';
+  const code=mkCode(),total=s.goods+s.ship;
+  const items=C.filter(c=>q[c.id]).map(c=>`${c.name} x${q[c.id]}`).join(', ');
+  msg.textContent=`ĐƠN HÀNG ${code}\n${C.filter(c=>q[c.id]).map(c=>`- ${c.name}: ${q[c.id]}`).join('\n')}\nTổng: ${vnd(total)}${s.ship?' (gồm ship)':' (freeship)'}${s.gift?' + túi quà':''}\nTên: ${v('name')}\nSĐT: ${v('phone')}\nĐịa chỉ: ${v('addr')}${v('note')?'\nGhi chú: '+v('note'):''}`;
+  const copied=await copyText(msg.textContent);
+  const ok=await post({code,name:v('name'),phone:v('phone'),addr:v('addr'),note:v('note'),items,qty:s.t,goods:s.goods,ship:s.ship,total,gift:s.gift,website:document.getElementById('website').value});
+  msg.classList.add('on');copy.style.display='flex';copy.textContent='Sao chép lại đơn';
+  send.textContent=ok?'Đã gửi đơn ✓':'Đặt hàng';
+  if(!ok){busy=false;send.disabled=false}
+  const tip=copied?'Nội dung đơn đã được sao chép, hãy dán vào Messenger và gửi để shop xác nhận.':'Bấm “Sao chép lại đơn” rồi dán vào Messenger để shop xác nhận.';
+  how.textContent=(ok?`Shop đã nhận đơn ${code}. `:'Chưa lưu được đơn tự động, bạn vui lòng gửi đơn qua Messenger. ')+tip;
+  if(CONFIG.PAGE){
+    mess.href='https://m.me/'+encodeURIComponent(CONFIG.PAGE);mess.style.display='flex';
+    how.textContent+=' Đang chuyển sang Messenger…';
+    setTimeout(()=>{location.href=mess.href},3000);
+  }
 });
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg.textContent);copy.textContent='Đã sao chép ✓'}catch(_){copy.textContent='Hãy bôi đen và sao chép thủ công'}});
 render();
